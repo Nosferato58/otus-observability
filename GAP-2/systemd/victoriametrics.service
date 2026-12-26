@@ -1,0 +1,14 @@
+[Unit]
+Description=VictoriaMetrics
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=victoriametrics
+EnvironmentFile=/etc/victoriametrics/victoriametrics.env
+ExecStart=/usr/local/bin/victoria-metrics-prod -envflag.enable -envflag.prefix=VM_
+Restart=on-failure
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
