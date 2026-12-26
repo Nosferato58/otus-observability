@@ -50,3 +50,8 @@ VictoriaMetrics слушает только 127.0.0.1, веб-интерфейс
 | `count({site!="prod"})` в VictoriaMetrics | пусто, метрик без лейбла нет |
 | `flag{name="retentionPeriod"}` в `/metrics` | `value="2w"` |
 | `prometheus_remote_storage_samples_failed_total` в Prometheus | 0 |
+
+## Скриншоты дашбордов
+
+В [screenshots](screenshots) лежат скриншоты дашбордов Grafana из задания [GAP-4](../GAP-4/README.md):
+условие того задания просит сохранить их в этой директории.
