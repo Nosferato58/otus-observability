@@ -1,0 +1,104 @@
+groups:
+  - name: critical
+    rules:
+      - alert: SiteDown
+        expr: probe_success == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Сайт недоступен"
+          description: "{{ $labels.instance }} не открывается больше минуты"
+
+      - alert: PostgresDown
+        expr: pg_up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "PostgreSQL недоступен"
+          description: "База на {{ $labels.instance }} не отвечает больше минуты"
+
+      - alert: PhpFpmDown
+        expr: phpfpm_up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "php-fpm недоступен"
+          description: "php-fpm на {{ $labels.instance }} не отвечает больше минуты"
+
+      # Все экспортеры идут через nginx: если он упал, сработает этот алерт
+      - alert: TargetDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Нет метрик: {{ $labels.job }}"
+          description: "Prometheus не может опросить {{ $labels.job }} на {{ $labels.instance }}"
+
+      - alert: DiskSpaceLow
+        expr: 100 * node_filesystem_avail_bytes{fstype!~"tmpfs|ramfs|squashfs|iso9660"} / node_filesystem_size_bytes{fstype!~"tmpfs|ramfs|squashfs|iso9660"} < 5
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Диск почти заполнен"
+          description: "{{ $labels.instance }}, {{ $labels.mountpoint }}: свободно {{ printf \"%.1f\" $value }}%"
+
+  - name: warning
+    rules:
+      - alert: DiskSpaceLow
+        expr: 100 * node_filesystem_avail_bytes{fstype!~"tmpfs|ramfs|squashfs|iso9660"} / node_filesystem_size_bytes{fstype!~"tmpfs|ramfs|squashfs|iso9660"} < 15
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Заканчивается место на диске"
+          description: "{{ $labels.instance }}, {{ $labels.mountpoint }}: свободно {{ printf \"%.1f\" $value }}%"
+
+      - alert: HighCpuLoad
+        expr: 100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[1m]))) > 80
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Высокая загрузка CPU"
+          description: "{{ $labels.instance }}: {{ printf \"%.0f\" $value }}% дольше 2 минут"
+
+      - alert: LowMemory
+        expr: 100 * node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 10
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Мало свободной памяти"
+          description: "{{ $labels.instance }}: доступно {{ printf \"%.0f\" $value }}%"
+
+      - alert: PostgresConnectionsHigh
+        expr: 100 * sum by (instance) (pg_stat_database_numbackends) / max by (instance) (pg_settings_max_connections) > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Много подключений к PostgreSQL"
+          description: "{{ $labels.instance }}: занято {{ printf \"%.0f\" $value }}% от max_connections"
+
+      - alert: CertificateExpiresSoon
+        expr: (probe_ssl_earliest_cert_expiry - time()) / 86400 < 14
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Скоро истечёт сертификат"
+          description: "{{ $labels.instance }}: осталось дней {{ printf \"%.0f\" $value }}"
+
+      - alert: RemoteWriteFailing
+        expr: rate(prometheus_remote_storage_samples_failed_total[5m]) > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Метрики не пишутся в хранилище"
+          description: "Prometheus не может записать часть метрик в VictoriaMetrics"

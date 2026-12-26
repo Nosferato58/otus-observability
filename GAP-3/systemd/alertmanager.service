@@ -1,0 +1,12 @@
+[Unit]
+Description=Alertmanager
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=alertmanager
+ExecStart=/usr/local/bin/alertmanager --config.file=/etc/alertmanager/alertmanager.yml --storage.path=/var/lib/alertmanager --web.listen-address=127.0.0.1:9093 --cluster.listen-address= --web.external-url=https://zabbix.test:9000/alertmanager/ --web.route-prefix=/
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
