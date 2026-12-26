@@ -1,0 +1,13 @@
+[Unit]
+Description=phpfpm_exporter
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=nginx
+
+ExecStart=/usr/local/bin/php-fpm_exporter server --web.listen-address=127.0.0.1:9253 "--phpfpm.scrape-uri=unix:///run/php-fpm/zabbix.sock;/status"
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

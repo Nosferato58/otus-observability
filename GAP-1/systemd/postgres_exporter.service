@@ -1,0 +1,13 @@
+[Unit]
+Description=postgres_exporter
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=postgres_exporter
+Environment="DATA_SOURCE_NAME=user=postgres_exporter host=/var/run/postgresql dbname=postgres sslmode=disable"
+ExecStart=/usr/local/bin/postgres_exporter --web.listen-address=127.0.0.1:9187
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
