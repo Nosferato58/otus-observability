@@ -37,4 +37,6 @@ Zabbix сам создаст элемент данных, триггер и гр
 
 ### Уведомления в Telegram
 
+Канал с уведомлениями: https://t.me/fera_zbx
+
 ![Уведомления](screenshots/3-telegram.png)
