@@ -1,0 +1,68 @@
+apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: telegram
+    receivers:
+      - uid: telegram-crit
+        type: telegram
+        settings:
+          bottoken: $TELEGRAM_TOKEN
+          chatid: "$TELEGRAM_CHAT_ID"
+          parse_mode: HTML
+          message: |-
+            {{ range .Alerts.Firing }}🔴 <b>Grafana: {{ .Labels.component }} недоступен</b>
+            {{ end }}{{ range .Alerts.Resolved }}🟢 <b>Grafana: {{ .Labels.component }} снова работает</b>
+            {{ end }}
+
+policies:
+  - orgId: 1
+    receiver: telegram
+    group_by: [alertname, component]
+    group_wait: 15s
+    group_interval: 1m
+    repeat_interval: 4h
+
+groups:
+  - orgId: 1
+    name: availability
+    folder: alerts
+    interval: 30s
+    rules:
+      - uid: component-down
+        title: Компонент недоступен
+        condition: B
+        for: 1m
+        noDataState: Alerting
+        execErrState: Alerting
+        labels:
+          severity: critical
+        annotations:
+          summary: Недоступен один из компонентов Zabbix или инфраструктуры
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: prometheus
+            model:
+              refId: A
+              instant: true
+              range: false
+              # если метрики пропали совсем, компонент тоже считается недоступным
+              expr: |-
+                label_replace(max(probe_success) or vector(0), "component", "Сайт", "", "")
+                or label_replace(max(nginx_up) or vector(0), "component", "nginx", "", "")
+                or label_replace(max(phpfpm_up) or vector(0), "component", "php-fpm", "", "")
+                or label_replace(max(pg_up) or vector(0), "component", "PostgreSQL", "", "")
+                or label_replace(min(up{job="node"}) or vector(0), "component", "VM", "", "")
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator:
+                    type: lt
+                    params: [1]

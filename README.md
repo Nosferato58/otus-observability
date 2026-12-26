@@ -3,3 +3,4 @@
 - [GAP-1](GAP-1/README.md): установка и настройка Prometheus, использование exporters
 - [GAP-2](GAP-2/README.md): хранилище метрик VictoriaMetrics
 - [GAP-3](GAP-3/README.md): алертинг, Alertmanager и Telegram
+- [GAP-4](GAP-4/README.md): дашборды и алерт в Grafana

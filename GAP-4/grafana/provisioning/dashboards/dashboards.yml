@@ -1,0 +1,15 @@
+apiVersion: 1
+providers:
+  - name: infra
+    folder: infra
+    type: file
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards/infra
+
+  - name: app
+    folder: app
+    type: file
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards/app
