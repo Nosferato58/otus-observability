@@ -1,0 +1,42 @@
+zabbix_export:
+  version: '8.0'
+  template_groups:
+    - uuid: 5bc5dc099c5f4fa3ad011e56ed4f8961
+      name: Templates/OTUS
+  templates:
+    - uuid: 5dda3b31d8064f92b9e71af71106985a
+      template: 'OTUS important metrics'
+      name: 'OTUS important metrics'
+      groups:
+        - name: Templates/OTUS
+      discovery_rules:
+        - uuid: 165a0844c08a47c48bad6c03e2f38985
+          name: 'Обнаружение important metrics'
+          key: otus_important_metrics.discovery
+          item_prototypes:
+            - uuid: 17566a04cfb64b6eae73b87d0237d7f5
+              name: 'OTUS {#METRIC}'
+              key: 'otus_important_metrics[{#METRIC}]'
+              delay: 30s
+              history: 7d
+              tags:
+                - tag: component
+                  value: otus
+              trigger_prototypes:
+                - uuid: 19b5024abd1c4b7da0f4e1d41296059c
+                  expression: 'last(/OTUS important metrics/otus_important_metrics[{#METRIC}])>=95'
+                  name: '{#METRIC}: значение {ITEM.LASTVALUE1} (порог 95)'
+                  priority: HIGH
+                  tags:
+                    - tag: component
+                      value: otus
+          graph_prototypes:
+            - uuid: 6872be32a36f429a887c71655ce65af3
+              name: 'OTUS {#METRIC}'
+              ymin_type_1: FIXED
+              ymax_type_1: FIXED
+              graph_items:
+                - color: 1E88E5
+                  item:
+                    host: 'OTUS important metrics'
+                    key: 'otus_important_metrics[{#METRIC}]'
