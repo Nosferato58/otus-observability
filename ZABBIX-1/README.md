@@ -24,3 +24,17 @@ otus_metrics.sh <- Zabbix agent 2 (UserParameter) <- Zabbix server
 Zabbix сам создаст элемент данных, триггер и график.
 
 Токен бота и пароль Zabbix в репозитории не хранятся.
+
+## Результат
+
+### Графики метрик за час и история проблем
+
+![Графики метрик](screenshots/1-metrics-dashboard.png)
+
+### Триггеры, созданные правилом обнаружения
+
+![Триггеры](screenshots/2-lld-triggers.png)
+
+### Уведомления в Telegram
+
+![Уведомления](screenshots/3-telegram.png)
