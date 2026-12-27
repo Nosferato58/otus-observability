@@ -1,0 +1,1505 @@
+{
+  "name": "Zabbix: сводка",
+  "cells": [
+    {
+      "i": "cell-1",
+      "x": 0,
+      "y": 0,
+      "w": 2,
+      "h": 2,
+      "name": "CPU, %",
+      "type": "single-stat",
+      "queries": [
+        {
+          "query": "SELECT 100 - mean(\"usage_idle\") AS \"cpu\" FROM \"telegraf\".\"autogen\".\"cpu\" WHERE time > now() - 1m AND \"cpu\"='cpu-total'",
+          "source": "",
+          "type": "influxql",
+          "queryConfig": {}
+        }
+      ],
+      "axes": {
+        "x": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "%",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y2": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        }
+      },
+      "colors": [
+        {
+          "id": "base",
+          "type": "text",
+          "hex": "#4ED8A0",
+          "name": "c",
+          "value": "-1000000000000000000"
+        },
+        {
+          "id": "1",
+          "type": "text",
+          "hex": "#FFD255",
+          "name": "c",
+          "value": "80"
+        },
+        {
+          "id": "2",
+          "type": "text",
+          "hex": "#F95F53",
+          "name": "c",
+          "value": "95"
+        }
+      ],
+      "legend": {},
+      "tableOptions": {
+        "verticalTimeAxis": true,
+        "sortBy": {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        },
+        "wrapping": "truncate",
+        "fixFirstColumn": true
+      },
+      "fieldOptions": [
+        {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        }
+      ],
+      "timeFormat": "DD.MM.YYYY HH:mm:ss",
+      "decimalPlaces": {
+        "isEnforced": true,
+        "digits": 0
+      },
+      "note": "",
+      "noteVisibility": "default"
+    },
+    {
+      "i": "cell-2",
+      "x": 2,
+      "y": 0,
+      "w": 2,
+      "h": 2,
+      "name": "Память, %",
+      "type": "single-stat",
+      "queries": [
+        {
+          "query": "SELECT last(\"used_percent\") AS \"ram\" FROM \"telegraf\".\"autogen\".\"mem\" WHERE time > now() - 5m",
+          "source": "",
+          "type": "influxql",
+          "queryConfig": {}
+        }
+      ],
+      "axes": {
+        "x": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "%",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y2": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        }
+      },
+      "colors": [
+        {
+          "id": "base",
+          "type": "text",
+          "hex": "#4ED8A0",
+          "name": "c",
+          "value": "-1000000000000000000"
+        },
+        {
+          "id": "1",
+          "type": "text",
+          "hex": "#FFD255",
+          "name": "c",
+          "value": "80"
+        },
+        {
+          "id": "2",
+          "type": "text",
+          "hex": "#F95F53",
+          "name": "c",
+          "value": "95"
+        }
+      ],
+      "legend": {},
+      "tableOptions": {
+        "verticalTimeAxis": true,
+        "sortBy": {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        },
+        "wrapping": "truncate",
+        "fixFirstColumn": true
+      },
+      "fieldOptions": [
+        {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        }
+      ],
+      "timeFormat": "DD.MM.YYYY HH:mm:ss",
+      "decimalPlaces": {
+        "isEnforced": true,
+        "digits": 0
+      },
+      "note": "",
+      "noteVisibility": "default"
+    },
+    {
+      "i": "cell-3",
+      "x": 4,
+      "y": 0,
+      "w": 2,
+      "h": 2,
+      "name": "Диск /, %",
+      "type": "single-stat",
+      "queries": [
+        {
+          "query": "SELECT last(\"used_percent\") AS \"disk\" FROM \"telegraf\".\"autogen\".\"disk\" WHERE time > now() - 5m AND \"path\"='/'",
+          "source": "",
+          "type": "influxql",
+          "queryConfig": {}
+        }
+      ],
+      "axes": {
+        "x": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "%",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y2": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        }
+      },
+      "colors": [
+        {
+          "id": "base",
+          "type": "text",
+          "hex": "#4ED8A0",
+          "name": "c",
+          "value": "-1000000000000000000"
+        },
+        {
+          "id": "1",
+          "type": "text",
+          "hex": "#FFD255",
+          "name": "c",
+          "value": "80"
+        },
+        {
+          "id": "2",
+          "type": "text",
+          "hex": "#F95F53",
+          "name": "c",
+          "value": "95"
+        }
+      ],
+      "legend": {},
+      "tableOptions": {
+        "verticalTimeAxis": true,
+        "sortBy": {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        },
+        "wrapping": "truncate",
+        "fixFirstColumn": true
+      },
+      "fieldOptions": [
+        {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        }
+      ],
+      "timeFormat": "DD.MM.YYYY HH:mm:ss",
+      "decimalPlaces": {
+        "isEnforced": true,
+        "digits": 0
+      },
+      "note": "",
+      "noteVisibility": "default"
+    },
+    {
+      "i": "cell-4",
+      "x": 6,
+      "y": 0,
+      "w": 2,
+      "h": 2,
+      "name": "Время ответа сайта, с",
+      "type": "single-stat",
+      "queries": [
+        {
+          "query": "SELECT last(\"response_time\") AS \"rt\" FROM \"telegraf\".\"autogen\".\"http_response\" WHERE time > now() - 5m",
+          "source": "",
+          "type": "influxql",
+          "queryConfig": {}
+        }
+      ],
+      "axes": {
+        "x": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": " с",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y2": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        }
+      },
+      "colors": [
+        {
+          "id": "base",
+          "type": "text",
+          "hex": "#4ED8A0",
+          "name": "c",
+          "value": "-1000000000000000000"
+        },
+        {
+          "id": "1",
+          "type": "text",
+          "hex": "#FFD255",
+          "name": "c",
+          "value": "1"
+        },
+        {
+          "id": "2",
+          "type": "text",
+          "hex": "#F95F53",
+          "name": "c",
+          "value": "3"
+        }
+      ],
+      "legend": {},
+      "tableOptions": {
+        "verticalTimeAxis": true,
+        "sortBy": {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        },
+        "wrapping": "truncate",
+        "fixFirstColumn": true
+      },
+      "fieldOptions": [
+        {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        }
+      ],
+      "timeFormat": "DD.MM.YYYY HH:mm:ss",
+      "decimalPlaces": {
+        "isEnforced": true,
+        "digits": 2
+      },
+      "note": "",
+      "noteVisibility": "default"
+    },
+    {
+      "i": "cell-5",
+      "x": 8,
+      "y": 0,
+      "w": 4,
+      "h": 2,
+      "name": "Сервисы: 0 работает, 2 остановлен, 3 упал",
+      "type": "table",
+      "queries": [
+        {
+          "query": "SELECT last(\"active_code\") AS \"state\" FROM \"telegraf\".\"autogen\".\"systemd_units\" WHERE time > now() - 5m GROUP BY \"name\"",
+          "source": "",
+          "type": "influxql",
+          "queryConfig": {}
+        }
+      ],
+      "axes": {
+        "x": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y2": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        }
+      },
+      "colors": [
+        {
+          "id": "base",
+          "type": "text",
+          "hex": "#4ED8A0",
+          "name": "c",
+          "value": "-1000000000000000000"
+        },
+        {
+          "id": "1",
+          "type": "text",
+          "hex": "#F95F53",
+          "name": "c",
+          "value": "2"
+        }
+      ],
+      "legend": {},
+      "tableOptions": {
+        "verticalTimeAxis": true,
+        "sortBy": {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        },
+        "wrapping": "truncate",
+        "fixFirstColumn": true
+      },
+      "fieldOptions": [
+        {
+          "internalName": "time",
+          "displayName": "",
+          "visible": false
+        }
+      ],
+      "timeFormat": "DD.MM.YYYY HH:mm:ss",
+      "decimalPlaces": {
+        "isEnforced": true,
+        "digits": 0
+      },
+      "note": "",
+      "noteVisibility": "default"
+    },
+    {
+      "i": "cell-6",
+      "x": 0,
+      "y": 2,
+      "w": 6,
+      "h": 3,
+      "name": "Состояние сервисов",
+      "type": "line-stepplot",
+      "queries": [
+        {
+          "query": "SELECT max(\"active_code\") AS \"state\" FROM \"telegraf\".\"autogen\".\"systemd_units\" WHERE time > :dashboardTime: AND time < :upperDashboardTime: GROUP BY time(:interval:), \"name\" FILL(none)",
+          "source": "",
+          "type": "influxql",
+          "queryConfig": {}
+        }
+      ],
+      "axes": {
+        "x": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y": {
+          "bounds": [
+            "0",
+            "3"
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y2": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        }
+      },
+      "colors": [
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#31C0F6",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        },
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#A500A5",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        },
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#FF7E27",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        }
+      ],
+      "legend": {},
+      "tableOptions": {
+        "verticalTimeAxis": true,
+        "sortBy": {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        },
+        "wrapping": "truncate",
+        "fixFirstColumn": true
+      },
+      "fieldOptions": [
+        {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        }
+      ],
+      "timeFormat": "DD.MM.YYYY HH:mm:ss",
+      "decimalPlaces": {
+        "isEnforced": true,
+        "digits": 0
+      },
+      "note": "",
+      "noteVisibility": "default"
+    },
+    {
+      "i": "cell-7",
+      "x": 6,
+      "y": 2,
+      "w": 6,
+      "h": 3,
+      "name": "Ответы nginx по кодам",
+      "type": "line-stacked",
+      "queries": [
+        {
+          "query": "SELECT count(\"resp_bytes\") AS \"count\" FROM \"telegraf\".\"autogen\".\"nginx_access\" WHERE time > :dashboardTime: AND time < :upperDashboardTime: GROUP BY time(:interval:), \"resp_code\" FILL(0)",
+          "source": "",
+          "type": "influxql",
+          "queryConfig": {}
+        }
+      ],
+      "axes": {
+        "x": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y": {
+          "bounds": [
+            "0",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y2": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        }
+      },
+      "colors": [
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#31C0F6",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        },
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#A500A5",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        },
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#FF7E27",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        }
+      ],
+      "legend": {},
+      "tableOptions": {
+        "verticalTimeAxis": true,
+        "sortBy": {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        },
+        "wrapping": "truncate",
+        "fixFirstColumn": true
+      },
+      "fieldOptions": [
+        {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        }
+      ],
+      "timeFormat": "DD.MM.YYYY HH:mm:ss",
+      "decimalPlaces": {
+        "isEnforced": true,
+        "digits": 0
+      },
+      "note": "",
+      "noteVisibility": "default"
+    },
+    {
+      "i": "cell-8",
+      "x": 0,
+      "y": 5,
+      "w": 4,
+      "h": 3,
+      "name": "Загрузка CPU",
+      "type": "line",
+      "queries": [
+        {
+          "query": "SELECT 100 - mean(\"usage_idle\") AS \"cpu\" FROM \"telegraf\".\"autogen\".\"cpu\" WHERE time > :dashboardTime: AND time < :upperDashboardTime: AND \"cpu\"='cpu-total' GROUP BY time(:interval:) FILL(none)",
+          "source": "",
+          "type": "influxql",
+          "queryConfig": {}
+        }
+      ],
+      "axes": {
+        "x": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y": {
+          "bounds": [
+            "0",
+            "100"
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "%",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y2": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        }
+      },
+      "colors": [
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#31C0F6",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        },
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#A500A5",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        },
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#FF7E27",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        }
+      ],
+      "legend": {},
+      "tableOptions": {
+        "verticalTimeAxis": true,
+        "sortBy": {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        },
+        "wrapping": "truncate",
+        "fixFirstColumn": true
+      },
+      "fieldOptions": [
+        {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        }
+      ],
+      "timeFormat": "DD.MM.YYYY HH:mm:ss",
+      "decimalPlaces": {
+        "isEnforced": true,
+        "digits": 0
+      },
+      "note": "",
+      "noteVisibility": "default"
+    },
+    {
+      "i": "cell-9",
+      "x": 4,
+      "y": 5,
+      "w": 4,
+      "h": 3,
+      "name": "Память и swap",
+      "type": "line",
+      "queries": [
+        {
+          "query": "SELECT mean(\"used_percent\") AS \"ram\" FROM \"telegraf\".\"autogen\".\"mem\" WHERE time > :dashboardTime: AND time < :upperDashboardTime: GROUP BY time(:interval:) FILL(none)",
+          "source": "",
+          "type": "influxql",
+          "queryConfig": {}
+        },
+        {
+          "query": "SELECT mean(\"used_percent\") AS \"swap\" FROM \"telegraf\".\"autogen\".\"swap\" WHERE time > :dashboardTime: AND time < :upperDashboardTime: GROUP BY time(:interval:) FILL(none)",
+          "source": "",
+          "type": "influxql",
+          "queryConfig": {}
+        }
+      ],
+      "axes": {
+        "x": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y": {
+          "bounds": [
+            "0",
+            "100"
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "%",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y2": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        }
+      },
+      "colors": [
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#31C0F6",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        },
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#A500A5",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        },
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#FF7E27",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        }
+      ],
+      "legend": {},
+      "tableOptions": {
+        "verticalTimeAxis": true,
+        "sortBy": {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        },
+        "wrapping": "truncate",
+        "fixFirstColumn": true
+      },
+      "fieldOptions": [
+        {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        }
+      ],
+      "timeFormat": "DD.MM.YYYY HH:mm:ss",
+      "decimalPlaces": {
+        "isEnforced": true,
+        "digits": 0
+      },
+      "note": "",
+      "noteVisibility": "default"
+    },
+    {
+      "i": "cell-10",
+      "x": 8,
+      "y": 5,
+      "w": 4,
+      "h": 3,
+      "name": "Сеть, бит/с",
+      "type": "line",
+      "queries": [
+        {
+          "query": "SELECT non_negative_derivative(mean(\"bytes_recv\"),1s)*8 AS \"in\", non_negative_derivative(mean(\"bytes_sent\"),1s)*8 AS \"out\" FROM \"telegraf\".\"autogen\".\"net\" WHERE time > :dashboardTime: AND time < :upperDashboardTime: GROUP BY time(:interval:), \"interface\" FILL(none)",
+          "source": "",
+          "type": "influxql",
+          "queryConfig": {}
+        }
+      ],
+      "axes": {
+        "x": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y": {
+          "bounds": [
+            "0",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y2": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        }
+      },
+      "colors": [
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#31C0F6",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        },
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#A500A5",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        },
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#FF7E27",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        }
+      ],
+      "legend": {},
+      "tableOptions": {
+        "verticalTimeAxis": true,
+        "sortBy": {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        },
+        "wrapping": "truncate",
+        "fixFirstColumn": true
+      },
+      "fieldOptions": [
+        {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        }
+      ],
+      "timeFormat": "DD.MM.YYYY HH:mm:ss",
+      "decimalPlaces": {
+        "isEnforced": true,
+        "digits": 0
+      },
+      "note": "",
+      "noteVisibility": "default"
+    },
+    {
+      "i": "cell-11",
+      "x": 0,
+      "y": 8,
+      "w": 4,
+      "h": 3,
+      "name": "Время ответа сайта",
+      "type": "line",
+      "queries": [
+        {
+          "query": "SELECT mean(\"response_time\") AS \"rt\" FROM \"telegraf\".\"autogen\".\"http_response\" WHERE time > :dashboardTime: AND time < :upperDashboardTime: GROUP BY time(:interval:) FILL(none)",
+          "source": "",
+          "type": "influxql",
+          "queryConfig": {}
+        }
+      ],
+      "axes": {
+        "x": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y": {
+          "bounds": [
+            "0",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": " с",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y2": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        }
+      },
+      "colors": [
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#31C0F6",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        },
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#A500A5",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        },
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#FF7E27",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        }
+      ],
+      "legend": {},
+      "tableOptions": {
+        "verticalTimeAxis": true,
+        "sortBy": {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        },
+        "wrapping": "truncate",
+        "fixFirstColumn": true
+      },
+      "fieldOptions": [
+        {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        }
+      ],
+      "timeFormat": "DD.MM.YYYY HH:mm:ss",
+      "decimalPlaces": {
+        "isEnforced": true,
+        "digits": 3
+      },
+      "note": "",
+      "noteVisibility": "default"
+    },
+    {
+      "i": "cell-12",
+      "x": 4,
+      "y": 8,
+      "w": 4,
+      "h": 3,
+      "name": "nginx: запросов в секунду",
+      "type": "line",
+      "queries": [
+        {
+          "query": "SELECT non_negative_derivative(max(\"requests\"),1s) AS \"rps\" FROM \"telegraf\".\"autogen\".\"nginx\" WHERE time > :dashboardTime: AND time < :upperDashboardTime: GROUP BY time(:interval:) FILL(none)",
+          "source": "",
+          "type": "influxql",
+          "queryConfig": {}
+        }
+      ],
+      "axes": {
+        "x": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y": {
+          "bounds": [
+            "0",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y2": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        }
+      },
+      "colors": [
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#31C0F6",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        },
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#A500A5",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        },
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#FF7E27",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        }
+      ],
+      "legend": {},
+      "tableOptions": {
+        "verticalTimeAxis": true,
+        "sortBy": {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        },
+        "wrapping": "truncate",
+        "fixFirstColumn": true
+      },
+      "fieldOptions": [
+        {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        }
+      ],
+      "timeFormat": "DD.MM.YYYY HH:mm:ss",
+      "decimalPlaces": {
+        "isEnforced": true,
+        "digits": 1
+      },
+      "note": "",
+      "noteVisibility": "default"
+    },
+    {
+      "i": "cell-13",
+      "x": 8,
+      "y": 8,
+      "w": 4,
+      "h": 3,
+      "name": "php-fpm: процессы",
+      "type": "line",
+      "queries": [
+        {
+          "query": "SELECT mean(\"active_processes\") AS \"active\", mean(\"idle_processes\") AS \"idle\", max(\"listen_queue\") AS \"queue\" FROM \"telegraf\".\"autogen\".\"phpfpm\" WHERE time > :dashboardTime: AND time < :upperDashboardTime: GROUP BY time(:interval:) FILL(none)",
+          "source": "",
+          "type": "influxql",
+          "queryConfig": {}
+        }
+      ],
+      "axes": {
+        "x": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y": {
+          "bounds": [
+            "0",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y2": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        }
+      },
+      "colors": [
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#31C0F6",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        },
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#A500A5",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        },
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#FF7E27",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        }
+      ],
+      "legend": {},
+      "tableOptions": {
+        "verticalTimeAxis": true,
+        "sortBy": {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        },
+        "wrapping": "truncate",
+        "fixFirstColumn": true
+      },
+      "fieldOptions": [
+        {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        }
+      ],
+      "timeFormat": "DD.MM.YYYY HH:mm:ss",
+      "decimalPlaces": {
+        "isEnforced": true,
+        "digits": 0
+      },
+      "note": "",
+      "noteVisibility": "default"
+    },
+    {
+      "i": "cell-14",
+      "x": 0,
+      "y": 11,
+      "w": 6,
+      "h": 3,
+      "name": "PostgreSQL: подключения к базе zabbix",
+      "type": "line",
+      "queries": [
+        {
+          "query": "SELECT mean(\"numbackends\") AS \"connections\" FROM \"telegraf\".\"autogen\".\"postgresql\" WHERE time > :dashboardTime: AND time < :upperDashboardTime: AND \"db\"='zabbix' GROUP BY time(:interval:) FILL(none)",
+          "source": "",
+          "type": "influxql",
+          "queryConfig": {}
+        }
+      ],
+      "axes": {
+        "x": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y": {
+          "bounds": [
+            "0",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y2": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        }
+      },
+      "colors": [
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#31C0F6",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        },
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#A500A5",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        },
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#FF7E27",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        }
+      ],
+      "legend": {},
+      "tableOptions": {
+        "verticalTimeAxis": true,
+        "sortBy": {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        },
+        "wrapping": "truncate",
+        "fixFirstColumn": true
+      },
+      "fieldOptions": [
+        {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        }
+      ],
+      "timeFormat": "DD.MM.YYYY HH:mm:ss",
+      "decimalPlaces": {
+        "isEnforced": true,
+        "digits": 0
+      },
+      "note": "",
+      "noteVisibility": "default"
+    },
+    {
+      "i": "cell-15",
+      "x": 6,
+      "y": 11,
+      "w": 6,
+      "h": 3,
+      "name": "PostgreSQL: транзакций в секунду",
+      "type": "line",
+      "queries": [
+        {
+          "query": "SELECT non_negative_derivative(max(\"xact_commit\"),1s) AS \"commit\", non_negative_derivative(max(\"xact_rollback\"),1s) AS \"rollback\" FROM \"telegraf\".\"autogen\".\"postgresql\" WHERE time > :dashboardTime: AND time < :upperDashboardTime: AND \"db\"='zabbix' GROUP BY time(:interval:) FILL(none)",
+          "source": "",
+          "type": "influxql",
+          "queryConfig": {}
+        }
+      ],
+      "axes": {
+        "x": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y": {
+          "bounds": [
+            "0",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        },
+        "y2": {
+          "bounds": [
+            "",
+            ""
+          ],
+          "label": "",
+          "prefix": "",
+          "suffix": "",
+          "base": "10",
+          "scale": "linear"
+        }
+      },
+      "colors": [
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#31C0F6",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        },
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#A500A5",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        },
+        {
+          "id": "0",
+          "type": "scale",
+          "hex": "#FF7E27",
+          "name": "Nineteen Eighty Four",
+          "value": "0"
+        }
+      ],
+      "legend": {},
+      "tableOptions": {
+        "verticalTimeAxis": true,
+        "sortBy": {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        },
+        "wrapping": "truncate",
+        "fixFirstColumn": true
+      },
+      "fieldOptions": [
+        {
+          "internalName": "time",
+          "displayName": "",
+          "visible": true
+        }
+      ],
+      "timeFormat": "DD.MM.YYYY HH:mm:ss",
+      "decimalPlaces": {
+        "isEnforced": true,
+        "digits": 1
+      },
+      "note": "",
+      "noteVisibility": "default"
+    }
+  ],
+  "templates": []
+}

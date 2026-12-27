@@ -1,0 +1,14 @@
+dbrp "telegraf"."autogen"
+
+// Место на каждом разделе
+stream
+    |from()
+        .measurement('disk')
+        .groupBy('host', 'path')
+    |alert()
+        .id('disk {{ index .Tags "path" }}')
+        .message('{{ if eq .Level "OK" }}🟢 TICK, решено: раздел {{ index .Tags "path" }} занят на {{ index .Fields "used_percent" | printf "%.0f" }}%{{ else }}{{ if eq .Level "CRITICAL" }}🔴{{ else }}🟡{{ end }} TICK {{ .Level }}: раздел {{ index .Tags "path" }} занят на {{ index .Fields "used_percent" | printf "%.0f" }}%{{ end }}')
+        .warn(lambda: "used_percent" > 85.0)
+        .crit(lambda: "used_percent" > 95.0)
+        .stateChangesOnly(4h)
+        .telegram()

@@ -1,0 +1,20 @@
+dbrp "telegraf"."autogen"
+
+// Число ответов 5xx за минуту по логу nginx
+stream
+    |from()
+        .measurement('nginx_access')
+    |eval(lambda: if("resp_code" =~ /^5/, 1, 0))
+        .as('is_5xx')
+    |window()
+        .period(1m)
+        .every(30s)
+    |sum('is_5xx')
+        .as('errors')
+    |alert()
+        .id('http_5xx')
+        .message('{{ if eq .Level "OK" }}🟢 TICK, решено: ответов 5xx за минуту {{ index .Fields "errors" }}{{ else }}{{ if eq .Level "CRITICAL" }}🔴{{ else }}🟡{{ end }} TICK {{ .Level }}: ответов 5xx за минуту {{ index .Fields "errors" }}{{ end }}')
+        .warn(lambda: "errors" >= 1)
+        .crit(lambda: "errors" >= 10)
+        .stateChangesOnly(4h)
+        .telegram()

@@ -1,0 +1,13 @@
+dbrp "telegraf"."autogen"
+
+// Сервисы CMS: 2 остановлен, 3 упал
+stream
+    |from()
+        .measurement('systemd_units')
+        .groupBy('name')
+    |alert()
+        .id('{{ index .Tags "name" }}')
+        .message('{{ if eq .Level "OK" }}🟢 TICK, решено: сервис {{ index .Tags "name" }} снова работает{{ else }}🔴 TICK {{ .Level }}: сервис {{ index .Tags "name" }} не работает{{ end }}')
+        .crit(lambda: "active_code" == 2 OR "active_code" == 3)
+        .stateChangesOnly(4h)
+        .telegram()

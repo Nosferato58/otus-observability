@@ -1,0 +1,22 @@
+dbrp "telegraf"."autogen"
+
+// Средняя загрузка CPU за 2 минуты
+stream
+    |from()
+        .measurement('cpu')
+        .where(lambda: "cpu" == 'cpu-total')
+        .groupBy('host')
+    |window()
+        .period(2m)
+        .every(30s)
+    |mean('usage_idle')
+        .as('idle')
+    |eval(lambda: 100.0 - "idle")
+        .as('value')
+    |alert()
+        .id('cpu')
+        .message('{{ if eq .Level "OK" }}🟢 TICK, решено: загрузка CPU {{ index .Fields "value" | printf "%.0f" }}%{{ else }}{{ if eq .Level "CRITICAL" }}🔴{{ else }}🟡{{ end }} TICK {{ .Level }}: загрузка CPU {{ index .Fields "value" | printf "%.0f" }}%{{ end }}')
+        .warn(lambda: "value" > 80.0)
+        .crit(lambda: "value" > 95.0)
+        .stateChangesOnly(4h)
+        .telegram()

@@ -1,0 +1,22 @@
+dbrp "telegraf"."autogen"
+
+// Сайт не отвечает или на странице нет формы входа.
+// Алерт после двух неудачных проверок подряд из двух
+stream
+    |from()
+        .measurement('http_response')
+        .groupBy('server')
+    |eval(lambda: if("result_code" == 0, 0, 1))
+        .as('failed')
+    |window()
+        .periodCount(2)
+        .everyCount(1)
+        .fillPeriod()
+    |sum('failed')
+        .as('failed')
+    |alert()
+        .id('{{ index .Tags "server" }}')
+        .message('{{ if eq .Level "OK" }}🟢 TICK, решено: сайт {{ index .Tags "server" }} снова открывается{{ else }}🔴 TICK {{ .Level }}: сайт {{ index .Tags "server" }} не открывается{{ end }}')
+        .crit(lambda: "failed" >= 2)
+        .stateChangesOnly(4h)
+        .telegram()

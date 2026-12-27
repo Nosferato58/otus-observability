@@ -1,0 +1,19 @@
+dbrp "telegraf"."autogen"
+
+// Средняя занятость памяти за 2 минуты
+stream
+    |from()
+        .measurement('mem')
+        .groupBy('host')
+    |window()
+        .period(2m)
+        .every(30s)
+    |mean('used_percent')
+        .as('value')
+    |alert()
+        .id('memory')
+        .message('{{ if eq .Level "OK" }}🟢 TICK, решено: занято памяти {{ index .Fields "value" | printf "%.0f" }}%{{ else }}{{ if eq .Level "CRITICAL" }}🔴{{ else }}🟡{{ end }} TICK {{ .Level }}: занято памяти {{ index .Fields "value" | printf "%.0f" }}%{{ end }}')
+        .warn(lambda: "value" > 80.0)
+        .crit(lambda: "value" > 90.0)
+        .stateChangesOnly(4h)
+        .telegram()
