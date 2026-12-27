@@ -6,3 +6,4 @@
 - [GAP-4](GAP-4/README.md): дашборды и алерт в Grafana
 - [ZABBIX-1](ZABBIX-1/README.md): LLD и оповещения Zabbix в Telegram
 - [TICK-1](TICK-1/README.md): Telegraf, InfluxDB, Chronograf, Kapacitor
+- [ELK-1](ELK-1/README.md): Filebeat, Metricbeat и Heartbeat с отправкой в Elasticsearch

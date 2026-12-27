@@ -1,0 +1,26 @@
+heartbeat.monitors:
+  - type: http
+    id: zabbix-web
+    name: Zabbix web
+    schedule: "@every 30s"
+    urls: ["https://zabbix.test/"]
+    check.response:
+      status: [200]
+      body: 'name="password"'
+
+  - type: tcp
+    id: postgresql-port
+    name: PostgreSQL port
+    schedule: "@every 30s"
+    hosts: ["127.0.0.1:5432"]
+
+setup.template.settings:
+  index.number_of_shards: 1
+  index.number_of_replicas: 0
+
+output.elasticsearch:
+  hosts: ["https://localhost:9200"]
+  username: beats
+  # пароль лежит в keystore
+  password: "${ES_PWD}"
+  ssl.certificate_authorities: ["/etc/pki/tls/certs/elastic_http_ca.crt"]

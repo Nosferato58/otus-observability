@@ -1,0 +1,105 @@
+filebeat.inputs:
+  # --- nginx ---
+  - type: filestream
+    id: nginx-access
+    paths: ["/var/log/nginx/access.log"]
+    file_identity.native: ~
+    prospector.scanner.fingerprint.enabled: false
+    fields.log_type: nginx
+    processors:
+      # строка access-лога превращается в отдельные поля JSON
+      - dissect:
+          field: message
+          target_prefix: ""
+          tokenizer: '%{source.address} - %{user.name} [%{nginx.access.time}] "%{http.request.method} %{url.original} HTTP/%{http.version}" %{http.response.status_code|integer} %{http.response.body.bytes|long} "%{http.request.referrer}" "%{user_agent.original}" "%{nginx.access.x_forwarded_for}"'
+      - timestamp:
+          field: nginx.access.time
+          layouts: ["02/Jan/2006:15:04:05 -0700"]
+          test: ["27/Dec/2026:16:41:27 +0300"]
+          ignore_missing: true
+          ignore_failure: true
+      - add_fields:
+          target: event
+          fields: {dataset: nginx.access}
+
+  - type: filestream
+    id: nginx-error
+    paths: ["/var/log/nginx/error.log"]
+    file_identity.native: ~
+    prospector.scanner.fingerprint.enabled: false
+    fields.log_type: nginx
+    processors:
+      - add_fields:
+          target: event
+          fields: {dataset: nginx.error}
+
+  # --- php-fpm ---
+  - type: filestream
+    id: php-fpm-access
+    paths: ["/var/log/php-fpm/zabbix-access.log"]
+    file_identity.native: ~
+    prospector.scanner.fingerprint.enabled: false
+    fields.log_type: php-fpm
+    processors:
+      - dissect:
+          field: message
+          target_prefix: ""
+          tokenizer: '%{http.request.method} %{http.response.status_code|integer} %{php.duration_ms|float} %{php.memory_mb|float} %{url.path}'
+      - add_fields:
+          target: event
+          fields: {dataset: php-fpm.access}
+
+  - type: filestream
+    id: php-fpm-error
+    paths: ["/var/log/php-fpm/error.log", "/var/log/php-fpm/www-error.log"]
+    file_identity.native: ~
+    prospector.scanner.fingerprint.enabled: false
+    fields.log_type: php-fpm
+    processors:
+      - add_fields:
+          target: event
+          fields: {dataset: php-fpm.error}
+
+  # --- PostgreSQL ---
+  - type: filestream
+    id: postgresql
+    paths: ["/var/lib/pgsql/19/data/log/*.log"]
+    file_identity.native: ~
+    prospector.scanner.fingerprint.enabled: false
+    fields.log_type: postgresql
+    # запись, которая занимает несколько строк, собираем в одну
+    parsers:
+      - multiline:
+          type: pattern
+          pattern: '^\d{4}-\d{2}-\d{2} '
+          negate: true
+          match: after
+    processors:
+      - dissect:
+          field: message
+          target_prefix: ""
+          overwrite_keys: true
+          tokenizer: '%{postgresql.log.time} %{+postgresql.log.time} %{postgresql.log.timezone} [%{process.pid|integer}] %{log.level}:  %{message}'
+      - add_fields:
+          target: event
+          fields: {dataset: postgresql.log}
+
+processors:
+  - drop_fields:
+      fields: ["agent.ephemeral_id", "agent.id", "ecs"]
+      ignore_missing: true
+
+# у каждого типа логов свой поток данных и свой срок хранения,
+# шаблоны и политики создаёт elasticsearch/setup.sh
+setup.ilm.enabled: false
+setup.template.enabled: false
+setup.template.name: filebeat
+setup.template.pattern: "filebeat-*"
+
+output.elasticsearch:
+  hosts: ["https://localhost:9200"]
+  username: beats
+  # пароль лежит в keystore
+  password: "${ES_PWD}"
+  ssl.certificate_authorities: ["/etc/pki/tls/certs/elastic_http_ca.crt"]
+  index: "filebeat-%{[fields.log_type]}"

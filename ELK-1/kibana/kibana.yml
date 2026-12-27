@@ -1,0 +1,17 @@
+server.host: 127.0.0.1
+server.port: 5601
+# открывается через nginx по адресу /kibana/
+server.basePath: /kibana
+server.rewriteBasePath: true
+server.publicBaseUrl: https://zabbix.test:9000/kibana
+
+elasticsearch.hosts: ["https://localhost:9200"]
+elasticsearch.username: kibana_system
+# пароль и ключ лежат в /etc/sysconfig/kibana
+elasticsearch.password: "${KIBANA_SYSTEM_PASSWORD}"
+elasticsearch.ssl.certificateAuthorities: ["/etc/kibana/http_ca.crt"]
+xpack.encryptedSavedObjects.encryptionKey: "${KIBANA_ENCRYPTION_KEY}"
+
+path.data: /var/lib/kibana
+pid.file: /run/kibana/kibana.pid
+telemetry.optIn: false

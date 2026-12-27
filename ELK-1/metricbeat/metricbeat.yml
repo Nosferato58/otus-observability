@@ -1,0 +1,18 @@
+metricbeat.config.modules:
+  path: ${path.config}/modules.d/*.yml
+  reload.enabled: false
+
+setup.template.settings:
+  index.number_of_shards: 1
+  index.number_of_replicas: 0
+
+setup.kibana:
+  host: "http://127.0.0.1:5601"
+  path: /kibana
+
+output.elasticsearch:
+  hosts: ["https://localhost:9200"]
+  username: beats
+  # пароль лежит в keystore
+  password: "${ES_PWD}"
+  ssl.certificate_authorities: ["/etc/pki/tls/certs/elastic_http_ca.crt"]

@@ -1,0 +1,5 @@
+- module: nginx
+  metricsets: [stubstatus]
+  period: 10s
+  hosts: ["http://127.0.0.1:8008"]
+  server_status_path: stub_status

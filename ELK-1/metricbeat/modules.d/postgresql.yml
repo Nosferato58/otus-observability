@@ -1,0 +1,7 @@
+# bgwriter не включён: он не поддерживает PostgreSQL 17 и новее
+- module: postgresql
+  metricsets: [database, activity]
+  period: 10s
+  hosts: ["postgres://127.0.0.1:5432/postgres?sslmode=disable"]
+  username: beats
+  password: "${PG_PWD}"
