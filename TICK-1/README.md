@@ -65,3 +65,19 @@ VM, nginx, php-fpm, PostgreSQL, сайт, лог nginx
 | `nginx/prometheus-ui.conf` | `/etc/nginx/conf.d/` |
 
 Пароли и токен бота лежат на VM в `/etc/default/`, в репозитории их нет.
+
+## Результат
+
+Для проверки php-fpm был остановлен на 2 минуты.
+
+### Дашборд в Chronograf
+
+На графике «Состояние сервисов» видно остановку php-fpm с 16:45 до 16:47.
+
+![Дашборд](screenshots/1-chronograf-dashboard.png)
+
+### Алерты Kapacitor в Telegram
+
+Сработали правила на падение компонента, недоступность сайта и ответы 5xx, после запуска пришло «решено».
+
+![Алерты](screenshots/2-telegram-alerts.png)
