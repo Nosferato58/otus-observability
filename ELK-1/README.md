@@ -49,3 +49,27 @@ dissect превращает строку access-лога в поля:
 
 Соединения с Elasticsearch зашифрованы, доступ по паролю. Beats работают под отдельным
 пользователем с правами только на свои индексы. Пароли хранятся в keystore, в репозитории их нет.
+
+## Результат
+
+### Логи nginx: access-лог разобран на поля через dissect
+
+![nginx](screenshots/1-nginx-dissect.png)
+
+### Логи php-fpm и PostgreSQL
+
+![php-fpm и PostgreSQL](screenshots/2-php-fpm-postgresql.png)
+
+### Heartbeat: сайт и порт базы доступны
+
+![Heartbeat](screenshots/3-heartbeat.png)
+
+### Metricbeat: метрики VM
+
+![Metricbeat](screenshots/4-metricbeat.png)
+
+### ILM: логи php-fpm хранятся 14 дней
+
+Для nginx и PostgreSQL в [setup.sh](elasticsearch/setup.sh) задано 30 дней.
+
+![ILM](screenshots/5-ilm-php-fpm.png)
