@@ -1,0 +1,9 @@
+- pipeline.id: main
+  path.config: /etc/logstash/pipelines/main.conf
+  pipeline.workers: 2
+
+# читает очередь DLQ и складывает её в отдельный индекс
+- pipeline.id: dlq
+  path.config: /etc/logstash/pipelines/dlq.conf
+  pipeline.workers: 1
+  dead_letter_queue.enable: false

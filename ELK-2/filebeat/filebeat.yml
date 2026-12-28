@@ -1,0 +1,60 @@
+# Filebeat только собирает строки и отправляет их как есть.
+# Разбирает логи Logstash или Vector: оба слушают порт 5044, менять здесь ничего не нужно.
+filebeat.inputs:
+  - type: filestream
+    id: nginx-access
+    paths: ["/var/log/nginx/access.log"]
+    file_identity.native: ~
+    prospector.scanner.fingerprint.enabled: false
+    fields: {log_type: nginx, dataset: nginx.access}
+
+  - type: filestream
+    id: nginx-error
+    paths: ["/var/log/nginx/error.log"]
+    file_identity.native: ~
+    prospector.scanner.fingerprint.enabled: false
+    fields: {log_type: nginx, dataset: nginx.error}
+
+  - type: filestream
+    id: php-fpm-access
+    paths: ["/var/log/php-fpm/zabbix-access.log"]
+    file_identity.native: ~
+    prospector.scanner.fingerprint.enabled: false
+    fields: {log_type: php-fpm, dataset: php-fpm.access}
+
+  - type: filestream
+    id: php-fpm-error
+    paths: ["/var/log/php-fpm/error.log", "/var/log/php-fpm/www-error.log"]
+    file_identity.native: ~
+    prospector.scanner.fingerprint.enabled: false
+    fields: {log_type: php-fpm, dataset: php-fpm.error}
+
+  - type: filestream
+    id: postgresql
+    paths: ["/var/lib/pgsql/19/data/log/*.log"]
+    file_identity.native: ~
+    prospector.scanner.fingerprint.enabled: false
+    fields: {log_type: postgresql, dataset: postgresql.log}
+    # запись, которая занимает несколько строк, собираем в одну
+    parsers:
+      - multiline:
+          type: pattern
+          pattern: '^\d{4}-\d{2}-\d{2} '
+          negate: true
+          match: after
+
+  # сюда пишем вручную, чтобы проверить Dead Letter Queue
+  - type: filestream
+    id: dlq-test
+    paths: ["/var/log/otus/dlq-test.log"]
+    file_identity.native: ~
+    prospector.scanner.fingerprint.enabled: false
+    fields: {log_type: nginx, dataset: nginx.access}
+
+processors:
+  - drop_fields:
+      fields: ["agent.ephemeral_id", "agent.id", "ecs"]
+      ignore_missing: true
+
+output.logstash:
+  hosts: ["127.0.0.1:5044"]

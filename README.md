@@ -7,3 +7,4 @@
 - [ZABBIX-1](ZABBIX-1/README.md): LLD и оповещения Zabbix в Telegram
 - [TICK-1](TICK-1/README.md): Telegraf, InfluxDB, Chronograf, Kapacitor
 - [ELK-1](ELK-1/README.md): Filebeat, Metricbeat и Heartbeat с отправкой в Elasticsearch
+- [ELK-2](ELK-2/README.md): преобразование логов в Logstash и Vector

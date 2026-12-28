@@ -1,0 +1,106 @@
+data_dir: /var/lib/vector
+
+sources:
+  # протокол Beats: Filebeat отправляет сюда так же, как в Logstash
+  filebeat:
+    type: logstash
+    address: 127.0.0.1:5044
+
+transforms:
+  parse_logs:
+    type: remap
+    inputs: [filebeat]
+    source: |
+      .event.dataset = .fields.dataset
+      .observer.type = "vector"
+      del(.agent)
+      del(.ecs)
+      del(.input)
+      del(.source_type)
+      del(."@metadata")
+
+      msg = string(.message) ?? ""
+      failed = false
+
+      if .fields.dataset == "nginx.access" {
+        m, err = parse_regex(msg, r'^(?P<ip>\S+) - (?P<user>\S+) \[(?P<time>[^\]]+)\] "(?:(?P<method>[A-Z]+) (?P<url>\S+) HTTP/(?P<version>[\d.]+)|(?P<bad>.*?))" (?P<status>\d+) (?P<bytes>\d+) "(?P<referrer>[^"]*)" "(?P<agent>[^"]*)" "(?P<xff>[^"]*)"$')
+        if err != null { failed = true } else {
+          .source.address = m.ip
+          .user.name = m.user
+          .nginx.access.time = m.time
+          .nginx.access.x_forwarded_for = m.xff
+          .nginx.access.bad_request = m.bad
+          .http.request.method = m.method
+          .http.request.referrer = m.referrer
+          .http.version = m.version
+          .http.response.status_code = to_int(m.status) ?? null
+          .http.response.body.bytes = to_int(m.bytes) ?? null
+          .url.original = m.url
+          .user_agent.original = m.agent
+          .timestamp = parse_timestamp(m.time, "%d/%b/%Y:%H:%M:%S %z") ?? .timestamp
+        }
+      } else if .fields.dataset == "nginx.error" {
+        m, err = parse_regex(msg, r'^(?P<time>\S+ \S+) \[(?P<level>\w+)\] (?P<pid>\d+)#(?P<tid>\d+): (?:\*(?P<conn>\d+) )?(?P<text>.*)$')
+        if err != null { failed = true } else {
+          .nginx.error.time = m.time
+          if m.conn != null { .nginx.error.connection_id = to_int(m.conn) ?? null }
+          .log.level = m.level
+          .process.pid = to_int(m.pid) ?? null
+          .process.thread.id = to_int(m.tid) ?? null
+          .error.message = m.text
+        }
+      } else if .fields.dataset == "php-fpm.access" {
+        m, err = parse_regex(msg, r'^(?P<method>\w+) (?P<status>\d+) (?P<ms>[\d.]+) (?P<mb>[\d.]+) (?P<path>\S+)$')
+        if err != null { failed = true } else {
+          .http.request.method = m.method
+          .http.response.status_code = to_int(m.status) ?? null
+          .php.duration_ms = to_float(m.ms) ?? null
+          .php.memory_mb = to_float(m.mb) ?? null
+          .url.path = m.path
+        }
+      } else if .fields.dataset == "php-fpm.error" {
+        m, err = parse_regex(msg, r'^\[(?P<time>[^\]]+)\] (?P<level>\w+): (?P<text>.*)$')
+        if err != null { failed = true } else {
+          .php.log.time = m.time
+          .log.level = m.level
+          .error.message = m.text
+        }
+      } else if .fields.log_type == "postgresql" {
+        m, err = parse_regex(msg, r'(?s)^(?P<time>\S+ \S+) (?P<tz>\w+) \[(?P<pid>\d+)\] (?P<level>\w+):\s+(?:duration: (?P<ms>[\d.]+) ms\s*)?(?P<text>.*)$')
+        if err != null { failed = true } else {
+          .postgresql.log.time = m.time
+          .postgresql.log.timezone = m.tz
+          if m.ms != null { .postgresql.log.duration_ms = to_float(m.ms) ?? null }
+          .postgresql.log.text = m.text
+          .log.level = m.level
+          .process.pid = to_int(m.pid) ?? null
+        }
+      }
+
+      # строку, которую не удалось разобрать, сохраняем с пометкой
+      if failed { .tags = push(array(.tags) ?? [], "_vrl_parse_failure") }
+
+      ."@timestamp" = .timestamp
+      del(.timestamp)
+      . = compact(., recursive: true)
+
+sinks:
+  elasticsearch:
+    type: elasticsearch
+    inputs: [parse_logs]
+    endpoints: ["https://localhost:9200"]
+    api_version: v8
+    mode: bulk
+    bulk:
+      action: create
+      # свой поток данных для каждого типа логов
+      index: "vector-{{ fields.log_type }}"
+    auth:
+      strategy: basic
+      user: beats
+      password: "${BEATS_PASSWORD}"
+    tls:
+      ca_file: /etc/pki/tls/certs/elastic_http_ca.crt
+    buffer:
+      type: disk
+      max_size: 268435488
